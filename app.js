@@ -5,4 +5,4 @@ document.addEventListener('DOMContentLoaded',()=>{
  const login=document.getElementById('loginBtn');if(login&&window.logado&&logado())login.textContent='A minha conta';
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 });
-function cardHTML(n){return `<article class="card reveal in" onclick="location.href='noticia.html?id=${n.id}'"><div class="ph"><img src="${IMG[n.img]}" alt="${esc(n.titulo)}"></div><div class="txt"><h3>${esc(n.titulo)}</h3><p>${esc(n.resumo)}</p><div class="byline">${esc(n.autor)} · ${esc(n.cat)} · ${esc(n.prov)}</div></div></article>`;}
+function cardHTML(n){return `<article class="card reveal in" onclick="location.href='noticia.html?id=${n.id}'"><div class="ph"><img src="${IMG[n.img]}" alt="${esc(n.titulo)}"></div><div class="txt"><h3>${esc(n.titulo)}</h3><p>${esc(n.resumo)}</p><div class="byline">${esc(n.data||'')} · ${esc(n.cat)} · ${esc(n.prov)}</div></div></article>`;}
