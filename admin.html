@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin — Voz do Índico</title><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230d3b2e%22/><text x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Georgia%22>V</text></svg>"><link rel="stylesheet" href="style.css?v=voz1"></head><body>
+<header class="top"><a class="logo" href="index.html">VOZ DO ÍNDICO<i>.</i></a><a class="btn" style="padding:10px 17px" href="conta.html" id="loginBtn">Entrar</a></header>
+<button class="indice" id="indice" aria-label="Abrir índice" aria-expanded="false" aria-controls="menu">ÍNDICE</button>
+<nav class="menu" id="menu"><button class="fechar">Fechar ✕</button><small>MOÇAMBIQUE · TODOS OS DIAS</small><a href="index.html#ultimas"><b>01</b>Últimas</a><a href="index.html#cultura"><b>02</b>Cultura</a><a href="index.html#economia"><b>03</b>Economia</a><a href="index.html#provincias"><b>04</b>Províncias</a><a href="conta.html"><b>05</b>Conta</a><a href="chat.html"><b>06</b>Redacção</a></nav>
+<main class="page"><div class="tag">Admin</div><h1>Painel<br>Voz do Índico</h1><p id="estado" style="font-weight:800">A verificar sessão…</p><div id="painel"></div></main>
+<footer><div class="flogo">VOZ DO<br>ÍNDICO.</div><div class="flinks"><a href="index.html">Início</a><a href="conta.html">Conta</a><a href="chat.html">Redacção</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></div><p>© 2026 Voz do Índico.</p></footer>
+<script src="img.js?v=voz1"></script><script src="noticias.js?v=voz1"></script><script src="supabase.js?v=voz1"></script><script src="app.js?v=voz1"></script>
+<script>
+(async function(){if(!logado()){estado.innerHTML='Entra com a conta admin. <a href="conta.html?next=admin.html"><u>Entrar</u></a>';return;}
+if(localStorage.vozindico_email!=='rafaelcosta.884@outlook.com'){estado.textContent='Acesso reservado ao admin.';return;}
+estado.textContent='Admin: '+localStorage.vozindico_email;
+try{let c=await api('/rest/v1/site_chat_messages?site=eq.vozindico&order=created_at.desc&limit=50','GET',null,localStorage.vozindico_token);
+let u=await api('/rest/v1/site_customers?site=eq.vozindico&order=created_at.desc&limit=50','GET',null,localStorage.vozindico_token).catch(()=>[]);
+painel.innerHTML='<h2 style="font-family:Fraunces,serif;font-size:36px;margin:34px 0 8px">Mensagens à redacção</h2>'+((c||[]).map(r=>'<div class="line"><span>'+esc(r.message)+'<br><small>'+esc(r.conversation_id)+'</small></span><b>'+esc(r.sender)+'</b></div>').join('')||'<p>Sem mensagens.</p>')
++'<form id="resp" style="margin-top:26px"><label>Responder (ID da conversa)</label><input name="conv" required><label>Resposta</label><textarea name="texto" rows="3" required></textarea><button class="btn" style="margin-top:16px">Enviar resposta</button><p id="rmsg" style="font-weight:800;margin-top:10px"></p></form>'
++'<h2 style="font-family:Fraunces,serif;font-size:36px;margin:40px 0 8px">Leitores / newsletter</h2>'+((u||[]).map(r=>'<div class="line"><span>'+esc(r.name)+'</span><b>'+esc(r.email)+'</b></div>').join('')||'<p>Sem registos ainda.</p>');
+resp.onsubmit=async e=>{e.preventDefault();let fd=new FormData(resp);if(!/^[0-9a-f-]{36}$/i.test(String(fd.get('conv')).trim())){rmsg.textContent='ID inválido.';return;}try{await api('/rest/v1/site_chat_messages','POST',{site:'vozindico',conversation_id:String(fd.get('conv')).trim(),sender:'admin',message:fd.get('texto')},localStorage.vozindico_token);rmsg.textContent='Resposta enviada.';resp.reset();}catch(err){rmsg.textContent='Erro: '+err.message;}};
+}catch(e){painel.textContent='Erro: '+e.message;}})();
+</script></body></html>

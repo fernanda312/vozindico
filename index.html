@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voz do Índico — Notícias de Moçambique</title><meta name="description" content="Notícias de Moçambique com elegância: cultura, economia, desporto, saúde, educação e turismo."><link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%230d3b2e%22/><text x=%2250%22 y=%2268%22 font-size=%2256%22 text-anchor=%22middle%22 fill=%22white%22 font-family=%22Georgia%22>V</text></svg>"><link rel="stylesheet" href="style.css?v=voz1"></head><body>
+<header class="top"><a class="logo" href="index.html">VOZ DO ÍNDICO<i>.</i></a><a class="btn" style="padding:10px 17px" href="conta.html" id="loginBtn">Entrar</a></header>
+<button class="indice" id="indice" aria-label="Abrir índice" aria-expanded="false" aria-controls="menu">ÍNDICE</button>
+<nav class="menu" id="menu"><button class="fechar">Fechar ✕</button><small>MOÇAMBIQUE · TODOS OS DIAS</small>
+<a href="#ultimas"><b>01</b>Últimas</a><a href="#cultura"><b>02</b>Cultura</a><a href="#economia"><b>03</b>Economia</a><a href="#provincias"><b>04</b>Províncias</a><a href="conta.html"><b>05</b>Conta</a><a href="chat.html"><b>06</b>Redacção</a></nav>
+<div class="ticker"><div>MOÇAMBIQUE EM DIRETO ✦ CULTURA ✦ ECONOMIA ✦ DESPORTO ✦ SAÚDE ✦ EDUCAÇÃO ✦ TURISMO ✦ MOÇAMBIQUE EM DIRETO ✦ CULTURA ✦ ECONOMIA ✦ DESPORTO ✦ SAÚDE ✦ EDUCAÇÃO ✦ TURISMO ✦&nbsp;</div></div>
+<section class="hero"><div class="kicker"><span>Edição de hoje</span><span>Do Rovuma ao Maputo</span></div><div class="mast">VOZ DO<br><span>Índico</span></div>
+<div class="heroimg"><img id="heroImg" alt="Jornalista moçambicana diante da baía"></div>
+<div class="headline reveal"><div class="tag">Capa · Moçambique</div><h1>A nova voz que acorda com o Índico</h1><p>Jornalismo elegante, direto e feito para quem quer entender Moçambique sem ruído: cultura, economia, desporto e vida real, todos os dias.</p><div class="meta">Redação Voz do Índico · 6 min de leitura</div><p style="margin-top:20px"><a class="btn red" href="noticia.html?id=capa">Ler a capa</a></p></div></section>
+
+<section class="wrap" id="ultimas"><div class="secHead reveal"><h2>Últimas<br>histórias</h2><span>● AO VIVO</span></div>
+<input class="search" id="busca" placeholder="Pesquisar notícias…" aria-label="Pesquisar notícias">
+<div class="filters" id="filtros"></div><div class="grid" id="grid"></div><p id="vazio" style="font-weight:700"></p></section>
+
+<section class="dark"><div class="wrap" id="cultura"><div class="secHead reveal"><h2>Cultura<br>em movimento</h2><span>→ DESLIZA</span></div><div class="rail" id="railCultura"></div></div></section>
+
+<section class="wrap" id="economia"><div class="secHead reveal"><h2>Economia<br>com rosto</h2><span>MOÇAMBIQUE REAL</span></div><div class="grid" id="gridEco"></div></section>
+
+<section class="wrap" id="provincias"><div class="secHead reveal"><h2>Por<br>província</h2><span>11 VOZES</span></div><div class="prov" id="prov"></div></section>
+
+<section class="news"><div class="tag">Newsletter</div><h2>Moçambique,<br>na tua caixa de entrada.</h2><p style="margin-top:14px;font-size:17px">As melhores histórias da semana. Sem ruído, sem spam.</p>
+<form onsubmit="assinarNewsletter(event)"><input name="email" type="email" required placeholder="O teu e-mail"><button class="btn">Assinar grátis</button></form><p id="newsMsg" style="font-weight:800;margin-top:14px"></p></section>
+
+<footer><div class="flogo">VOZ DO<br>ÍNDICO.</div><div class="flinks"><a href="#ultimas">Últimas</a><a href="#cultura">Cultura</a><a href="#economia">Economia</a><a href="conta.html">Conta</a><a href="chat.html">Redacção</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></div><p>Notícias de Moçambique com elegância e rigor.<br>© 2026 Voz do Índico.</p></footer>
+<script src="img.js?v=voz1"></script><script src="noticias.js?v=voz1"></script><script src="supabase.js?v=voz1"></script><script src="app.js?v=voz1"></script>
+<script>
+heroImg.src=IMG[0];
+let cat='Todas';const cats=['Todas',...new Set(NOTICIAS.slice(1).map(n=>n.cat))];
+filtros.innerHTML=cats.map(c=>`<button data-c="${c}" class="${c==='Todas'?'on':''}">${c}</button>`).join('');
+function render(){let q=busca.value.toLowerCase();let list=NOTICIAS.slice(1).filter(n=>(cat==='Todas'||n.cat===cat)&&(n.titulo+' '+n.resumo+' '+n.prov).toLowerCase().includes(q));grid.innerHTML=list.map(cardHTML).join('');vazio.textContent=list.length?'':'Nenhuma história encontrada. Tenta outra palavra.';}
+filtros.onclick=e=>{if(e.target.tagName!=='BUTTON')return;cat=e.target.dataset.c;filtros.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.c===cat));render();};
+busca.oninput=render;render();
+railCultura.innerHTML=NOTICIAS.filter(n=>['Cultura','Desporto','Turismo'].includes(n.cat)).map(cardHTML).join('');
+gridEco.innerHTML=NOTICIAS.filter(n=>['Economia','Tecnologia','Educação'].includes(n.cat)).slice(0,6).map(cardHTML).join('');
+const provs=['Maputo','Gaza','Inhambane','Sofala','Manica','Tete','Zambézia','Nampula','Niassa','Cabo Delgado','Matola'];
+prov.innerHTML=provs.map((p,i)=>`<button onclick="busca.value='${p}';cat='Todas';render();document.getElementById('ultimas').scrollIntoView({behavior:'smooth'})">${String(i+1).padStart(2,'0')} · ${p}</button>`).join('');
+</script></body></html>
