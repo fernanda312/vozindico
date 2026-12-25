@@ -108,3 +108,20 @@ input,textarea,select{width:100%;border:0;border-bottom:1px solid #000;border-ra
 .vidBand video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
 .vidBand figcaption{padding:10px 20px 26px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;background:#fff}
 @media(min-width:760px){.top{padding:0 40px 0 120px}.indice{left:40px;top:6px}.vidBand figcaption{padding-left:40px}}
+
+/* voz8: hero desde o topo, imagem vertical inteira HQ, sem barra branca antes */
+body.home .hero{margin-top:0;background:#07120f}
+body.home .hero img{width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;object-position:center top;background:#07120f}
+body.home .hero::before{content:"";position:absolute;inset:0 0 auto;height:150px;background:linear-gradient(to bottom,rgba(0,0,0,.55),rgba(0,0,0,0));pointer-events:none;z-index:1}
+body.home .hero::after{content:"";position:absolute;inset:auto 0 0;height:170px;background:linear-gradient(to top,rgba(0,0,0,.42),rgba(0,0,0,0));pointer-events:none;z-index:1}
+body.home .heroTxt{z-index:2}
+body.home .top{background:transparent;color:#fff;border-bottom:0;transition:background .35s,color .35s}
+body.home .indice{color:#fff;transition:color .35s}
+body.home .indice svg text{fill:#fff;transition:fill .35s}
+body.home.pastHero .top{background:#fff;color:#000;border-bottom:1px solid #e8e8e8}
+body.home.pastHero .indice{color:#000}
+body.home.pastHero .indice svg text{fill:#000}
+body.home .heroTxt{place-items:end center;padding-bottom:42px}
+body.home .heroTxt span{font-size:clamp(34px,9vw,68px);letter-spacing:-.02em}
+body.home .heroTxt::before{display:none}
+@keyframes heroWord{0%{opacity:0;transform:translateY(22px);filter:blur(3px)}7%{opacity:1;transform:none;filter:none}29%{opacity:1;transform:none;filter:none}36%,100%{opacity:0;transform:translateY(-18px);filter:blur(3px)}}

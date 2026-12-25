@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voz do Índico — Notícias de Moçambique</title><meta name="description" content="Notícias de Moçambique: cultura, economia, desporto, saúde, educação e turismo."><link rel="stylesheet" href="style.css?v=voz7"></head><body>
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voz do Índico — Notícias de Moçambique</title><meta name="description" content="Notícias de Moçambique: cultura, economia, desporto, saúde, educação e turismo."><link rel="stylesheet" href="style.css?v=voz8"></head><body class="home">
 <header class="top"><a class="logo" href="index.html">Voz do Índico</a><a class="btn" href="conta.html" id="loginBtn">Entrar</a></header>
 <button class="indice" id="indice" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#circ">VOZ DO ÍNDICO • MENU • MOÇAMBIQUE • </textPath></text></svg><span class="plus">+</span></button>
 <nav class="menu" id="menu"><button class="fechar">Fechar</button><small>Explorar</small>
@@ -23,7 +23,7 @@
 <form onsubmit="assinarNewsletter(event)"><input name="email" type="email" required placeholder="Endereço de e-mail" aria-label="Endereço de e-mail"><button class="btn">Assinar</button></form><p id="newsMsg" style="font-size:14px;margin-top:14px"></p></section>
 <figure class="vidBand"><video muted loop playsinline preload="none" data-vid="estadio"></video><figcaption>Desporto e bancada</figcaption></figure>
 <footer><div class="flogo">Voz do Índico</div><div class="flinks"><a href="#ultimas">Últimas</a><a href="#cultura">Cultura</a><a href="#economia">Economia</a><a href="conta.html">Conta</a><a href="chat.html">Redacção</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></div><p>Notícias de Moçambique.<br>© 2026 Voz do Índico.</p></footer>
-<script src="img.js?v=voz7"></script><script src="vid1.js?v=voz7"></script><script src="vid2.js?v=voz7"></script><script src="vid3.js?v=voz7"></script><script src="vid4.js?v=voz7"></script><script src="noticias.js?v=voz7"></script><script src="supabase.js?v=voz7"></script><script src="app.js?v=voz7"></script>
+<script src="img.js?v=voz8"></script><script src="vid1.js?v=voz8"></script><script src="vid2.js?v=voz8"></script><script src="vid3.js?v=voz8"></script><script src="vid4.js?v=voz8"></script><script src="noticias.js?v=voz8"></script><script src="supabase.js?v=voz8"></script><script src="app.js?v=voz8"></script>
 <script>
 heroTop.src=IMG[14];capaTitulo.textContent=NOTICIAS[0].titulo;capaResumo.textContent=NOTICIAS[0].resumo;capaMeta.textContent=NOTICIAS[0].data+' · '+NOTICIAS[0].cat+' · '+NOTICIAS[0].prov;
 let cat='Todas';const cats=['Todas',...new Set(NOTICIAS.slice(1).map(n=>n.cat))];
@@ -40,4 +40,8 @@ prov.innerHTML=provs.map(p=>`<button onclick="busca.value='${p}';cat='Todas';ren
 <script>
 const vio=new IntersectionObserver(es=>{es.forEach(e=>{const v=e.target;if(e.isIntersecting){if(!v.src){v.poster=VID[v.dataset.vid+'Poster'];v.src=VID[v.dataset.vid];}v.play().catch(()=>{});}else v.pause();});},{threshold:.25});
 document.querySelectorAll('.vidBand video').forEach(v=>vio.observe(v));
+</script><script>
+const topBar=document.querySelector('.top'),indiceBtn=document.getElementById('indice'),heroEl=document.querySelector('.hero');
+function heroTopState(){const past=scrollY>Math.max(0,heroEl.offsetHeight-68);document.body.classList.toggle('pastHero',past);}
+addEventListener('scroll',heroTopState,{passive:true});addEventListener('resize',heroTopState);heroTopState();
 </script></body></html>
