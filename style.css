@@ -7,8 +7,8 @@
 .menu small{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin:54px 0 14px;color:#666}
 .menu a{display:block;font-size:clamp(30px,8vw,54px);font-weight:500;letter-spacing:-.03em;line-height:1.15;padding:6px 0}.menu a b{display:none}
 .fechar{background:none;border:0;font-size:13px;font-weight:500;float:right;cursor:pointer}
-.hero{position:relative;height:100svh;min-height:520px;overflow:hidden;background:#000}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero{position:relative;background:#000}
+.hero img{width:100%;height:auto;object-fit:contain;object-position:center}
 .oneup{padding:20px 20px 50px;background:#fff;cursor:pointer}
 .oneup .ph{aspect-ratio:393/480;overflow:hidden}.oneup img{width:100%;height:100%;object-fit:cover;object-position:center}
 .oneup .txt{max-width:640px;margin-top:10px}
