@@ -93,3 +93,18 @@ input,textarea,select{width:100%;border:0;border-bottom:1px solid #000;border-ra
 @media(min-width:760px){.top{padding-left:132px}.indice{left:34px;top:18px}.ultimasRail .card{flex-basis:42%}.blogPost{grid-template-columns:60px 1fr 340px}.blogPost img{grid-column:auto}}
 .heroTxt::before{content:"";grid-area:1/1;width:92%;height:150px;background:radial-gradient(ellipse at center,rgba(0,0,0,.42),transparent 68%);filter:blur(2px)}
 .heroTxt span{position:relative}
+
+/* voz7: topo solido sem sobreposicao, cards horizontais, videos em todas as secoes */
+.top{height:68px;background:#fff;color:#000;mix-blend-mode:normal;border-bottom:1px solid #e8e8e8;padding:0 20px 0 94px}
+.indice{width:56px;height:56px;top:6px;left:16px;color:#000;mix-blend-mode:normal}
+.indice svg text{fill:#000}
+.indice .plus{font-size:24px}
+.hero{margin-top:68px}
+.card .ph{aspect-ratio:16/10;background:#eee}
+.card img{object-fit:cover}
+.blogPost img{aspect-ratio:16/10;object-fit:cover;background:#eee}
+.page img.main{aspect-ratio:16/10;object-fit:cover;background:#eee}
+.vidBand{margin:0;background:#000}
+.vidBand video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
+.vidBand figcaption{padding:10px 20px 26px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;background:#fff}
+@media(min-width:760px){.top{padding:0 40px 0 120px}.indice{left:40px;top:6px}.vidBand figcaption{padding-left:40px}}
