@@ -1,23 +1,24 @@
-<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voz do Índico — Notícias de Moçambique</title><meta name="description" content="Notícias de Moçambique: cultura, economia, desporto, saúde, educação e turismo."><link rel="stylesheet" href="style.css?v=voz5"></head><body>
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Voz do Índico — Notícias de Moçambique</title><meta name="description" content="Notícias de Moçambique: cultura, economia, desporto, saúde, educação e turismo."><link rel="stylesheet" href="style.css?v=voz6"></head><body>
 <header class="top"><a class="logo" href="index.html">Voz do Índico</a><a class="btn" href="conta.html" id="loginBtn">Entrar</a></header>
-<button class="indice" id="indice" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">Menu</button>
+<button class="indice" id="indice" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"/></defs><text><textPath href="#circ">VOZ DO ÍNDICO • MENU • MOÇAMBIQUE • </textPath></text></svg><span class="plus">+</span></button>
 <nav class="menu" id="menu"><button class="fechar">Fechar</button><small>Explorar</small>
-<a href="#ultimas">Últimas</a><a href="#cultura">Cultura</a><a href="#economia">Economia</a><a href="#provincias">Províncias</a><a href="conta.html">Conta</a><a href="chat.html">Redacção</a></nav>
-<section class="hero"><img id="heroTop" alt="Capa"></section>
+<a href="#ultimas"><b>01</b>Últimas</a><a href="#blog"><b>02</b>Blog</a><a href="#cultura"><b>03</b>Cultura</a><a href="#economia"><b>04</b>Economia</a><a href="#provincias"><b>05</b>Províncias</a><a href="conta.html"><b>06</b>Conta</a><a href="chat.html"><b>07</b>Redacção</a></nav>
+<section class="hero"><img id="heroTop" alt="Pessoa bem vestida, sentada"><div class="heroTxt" aria-hidden="true"><span>Moçambique</span><span>em direto</span><span>Voz do Índico</span></div></section>
 <section class="oneup" onclick="location.href='noticia.html?id=capa'">
 <div class="txt"><h1 id="capaTitulo"></h1><p id="capaResumo"></p><div class="byline" id="capaMeta"></div></div></section>
-<section class="wrap" id="ultimas"><div class="secHead"><h2>Últimas notícias</h2><span>Moçambique</span></div>
+<section class="wrap" id="ultimas"><div class="secHead"><h2>Últimas notícias</h2><span>Desliza →</span></div>
 <input class="search" id="busca" placeholder="Pesquisar" aria-label="Pesquisar notícias">
-<div class="filters" id="filtros"></div><div class="grid" id="grid"></div><p id="vazio" style="font-size:14px"></p></section>
+<div class="filters" id="filtros"></div><div class="rail ultimasRail" id="grid"></div><p id="vazio" style="font-size:14px"></p></section>
+<section class="wrap blog" id="blog"><div class="secHead"><h2>Blog</h2><span>Crónicas e bastidores</span></div><div id="blogList"></div></section>
 <section class="wrap" id="cultura"><div class="secHead"><h2>Cultura</h2><span>Desliza</span></div><div class="rail" id="railCultura"></div></section>
 <section class="wrap" id="economia"><div class="secHead"><h2>Economia</h2><span>Economia e educação</span></div><div class="grid" id="gridEco"></div></section>
 <section class="wrap" id="provincias"><div class="secHead"><h2>Províncias</h2><span>11 vozes</span></div><div class="prov" id="prov"></div></section>
 <section class="news"><div class="tag">Newsletter</div><h2 style="margin-top:10px">Subscreve os nossos e-mails.</h2>
 <form onsubmit="assinarNewsletter(event)"><input name="email" type="email" required placeholder="Endereço de e-mail" aria-label="Endereço de e-mail"><button class="btn">Assinar</button></form><p id="newsMsg" style="font-size:14px;margin-top:14px"></p></section>
 <footer><div class="flogo">Voz do Índico</div><div class="flinks"><a href="#ultimas">Últimas</a><a href="#cultura">Cultura</a><a href="#economia">Economia</a><a href="conta.html">Conta</a><a href="chat.html">Redacção</a><a href="privacidade.html">Privacidade</a><a href="termos.html">Termos</a></div><p>Notícias de Moçambique.<br>© 2026 Voz do Índico.</p></footer>
-<script src="img.js?v=voz5"></script><script src="noticias.js?v=voz5"></script><script src="supabase.js?v=voz5"></script><script src="app.js?v=voz5"></script>
+<script src="img.js?v=voz6"></script><script src="noticias.js?v=voz6"></script><script src="supabase.js?v=voz6"></script><script src="app.js?v=voz6"></script>
 <script>
-heroTop.src=IMG[0];capaTitulo.textContent=NOTICIAS[0].titulo;capaResumo.textContent=NOTICIAS[0].resumo;capaMeta.textContent=NOTICIAS[0].data+' · '+NOTICIAS[0].cat+' · '+NOTICIAS[0].prov;
+heroTop.src=IMG[14];capaTitulo.textContent=NOTICIAS[0].titulo;capaResumo.textContent=NOTICIAS[0].resumo;capaMeta.textContent=NOTICIAS[0].data+' · '+NOTICIAS[0].cat+' · '+NOTICIAS[0].prov;
 let cat='Todas';const cats=['Todas',...new Set(NOTICIAS.slice(1).map(n=>n.cat))];
 filtros.innerHTML=cats.map(c=>`<button data-c="${c}" class="${c==='Todas'?'on':''}">${c}</button>`).join('');
 function render(){let q=busca.value.toLowerCase();let list=NOTICIAS.slice(1).filter(n=>(cat==='Todas'||n.cat===cat)&&(n.titulo+' '+n.resumo+' '+n.prov).toLowerCase().includes(q));grid.innerHTML=list.map(cardHTML).join('');vazio.textContent=list.length?'':'Nenhuma história encontrada.';}
@@ -25,6 +26,7 @@ filtros.onclick=e=>{if(e.target.tagName!=='BUTTON')return;cat=e.target.dataset.c
 busca.oninput=render;render();
 railCultura.innerHTML=NOTICIAS.filter(n=>['Cultura','Desporto','Turismo'].includes(n.cat)).map(cardHTML).join('');
 gridEco.innerHTML=NOTICIAS.filter(n=>['Economia','Tecnologia','Educação'].includes(n.cat)).slice(0,6).map(cardHTML).join('');
+blogList.innerHTML=[NOTICIAS[13],NOTICIAS[4],NOTICIAS[12]].map((n,i)=>`<article class="blogPost" onclick="location.href='noticia.html?id=${n.id}'"><span class="blogNum">0${i+1}</span><div><div class="byline">Blog · ${n.cat} · ${n.data}</div><h3>${n.titulo}</h3><p>${n.resumo}</p><span class="ler">Ler no blog →</span></div><img src="${IMG[n.img]}" alt=""></article>`).join('');
 const provs=['Maputo','Gaza','Inhambane','Sofala','Manica','Tete','Zambézia','Nampula','Niassa','Cabo Delgado','Matola'];
 prov.innerHTML=provs.map(p=>`<button onclick="busca.value='${p}';cat='Todas';render();document.getElementById('ultimas').scrollIntoView({behavior:'smooth'})">${p}</button>`).join('');
 </script></body></html>
